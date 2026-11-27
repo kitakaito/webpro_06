@@ -70,7 +70,11 @@ app.post("/keiyo2/update/:number", (req, res) => {
   };
   res.redirect("/keiyo2");
 });
-
+app.get("/keiyo2/delete/:number", (req, res) => {
+  const number = req.params.number;
+  station2.splice(number, 1);
+  res.redirect("/keiyo2");
+});
 
 app.get("/keiyo", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
