@@ -18,6 +18,15 @@ let players = [
     }
 ];
 
+app.get("/players/:number", (req, res) => {
+    const number = Number(req.params.number);
+    res.render("players_detail", {
+        data: players[number],
+        number: number
+    });
+});
+
+
 // 選手の一覧表示
 app.get("/players", (req, res) => {
     res.render("players", { data: players });

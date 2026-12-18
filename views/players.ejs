@@ -8,8 +8,10 @@
     <h1>マンチェスター・ユナイテッド選手一覧</h1>
 
     <ul>
-        <% for (let player of data) { %>
-            <li><%= player.name %></li>
+        <% for (let i = 0; i < data.length; i++) { %>
+            <li>
+                <a href="/players/<%= i %>"><%= data[i].name %></a>
+            </li>
         <% } %>
     </ul>
 </body>
