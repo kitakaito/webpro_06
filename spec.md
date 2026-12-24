@@ -19,7 +19,7 @@
 | 登録処理 | POST | /players | 選手を追加して一覧に戻る |
 | 選手編集 | GET | /players/edit/:number | 選手の情報を編集する |
 | 更新処理 | POST | /players/update/:number | 情報を更新して一覧に戻る |
-| 削除処理 | GET | /players/delete/:number | 選手を削除して一覧に戻る |
+| 削除処理 | POST | /players/delete/:number | 選手を削除して一覧に戻る |
 
 ### ページ遷移図
 
@@ -33,7 +33,7 @@ stateDiagram-v2
     登録処理 : POST /players
     編集画面 : GET /players/edit/:number
     更新処理 : POST /players/update/:number
-    削除処理 : GET /players/delete/:number
+    削除処理 : POST /players/delete/:number
 
     一覧表示 --> 詳細表示 : 選手名をクリック
     一覧表示 --> 新規登録 : 新規登録
@@ -42,7 +42,9 @@ stateDiagram-v2
     詳細表示 --> 編集画面 : 編集
     編集画面 --> 更新処理 : 更新
     更新処理 --> 一覧表示 : リダイレクト
-    詳細表示 --> 削除処理 : 削除
+    詳細表示 --> 削除確認 : 削除ボタン
+    削除確認 --> 詳細表示 : キャンセル
+    削除確認 --> 削除処理 : OK
     削除処理 --> 一覧表示 : リダイレクト
 ```
 
@@ -85,9 +87,13 @@ stateDiagram-v2
 
 入力された情報で選手のデータを更新し，一覧画面に戻る．
 
-### GET /players/delete/:number
+### POST /players/delete/:number
 
-指定した選手のデータを配列から削除し，一覧画面に戻る．
+詳細画面で削除ボタンを押すと，削除確認ダイアログを表示する．
+キャンセルを選択した場合は削除を行わず，詳細画面にとどまる．
+OKを選択した場合は，選手IDをPOSTで送信する．
+指定された配列の添字にある選手のIDと送信されたIDが一致する場合に，選手のデータを配列から削除し，一覧画面に戻る．
+該当する選手が存在しない場合は404，選手IDが一致しない場合は409を返す．
 
 URLに含まれるnumberは配列の添字を表し，選手IDや背番号とは異なる．
 
@@ -114,7 +120,7 @@ URLに含まれるnumberは配列の添字を表し，選手IDや背番号とは
 | 登録処理 | POST | /skills | 技を追加して一覧に戻る |
 | 技編集 | GET | /skills/edit/:number | 技の情報を編集する |
 | 更新処理 | POST | /skills/update/:number | 情報を更新して一覧に戻る |
-| 削除処理 | GET | /skills/delete/:number | 技を削除して一覧に戻る |
+| 削除処理 | POST | /skills/delete/:number | 技を削除して一覧に戻る |
 
 ### ページ遷移図
 
@@ -127,7 +133,7 @@ stateDiagram-v2
     登録処理 : POST /skills
     編集画面 : GET /skills/edit/:number
     更新処理 : POST /skills/update/:number
-    削除処理 : GET /skills/delete/:number
+    削除処理 : POST /skills/delete/:number
 
     一覧表示 --> 詳細表示 : 技の名称をクリック
     一覧表示 --> 新規登録 : 新規登録
@@ -136,7 +142,9 @@ stateDiagram-v2
     詳細表示 --> 編集画面 : 編集
     編集画面 --> 更新処理 : 更新
     更新処理 --> 一覧表示 : リダイレクト
-    詳細表示 --> 削除処理 : 削除
+    詳細表示 --> 削除確認 : 削除ボタン
+    削除確認 --> 詳細表示 : キャンセル
+    削除確認 --> 削除処理 : OK
     削除処理 --> 一覧表示 : リダイレクト
 ```
 
@@ -178,9 +186,13 @@ stateDiagram-v2
 
 入力された情報で技のデータを更新し，一覧画面に戻る．
 
-### GET /skills/delete/:number
+### POST /skills/delete/:number
 
-指定した技のデータを配列から削除し，一覧画面に戻る．
+詳細画面で削除ボタンを押すと，削除確認ダイアログを表示する．
+キャンセルを選択した場合は削除を行わず，詳細画面にとどまる．
+OKを選択した場合は，技のIDをPOSTで送信する．
+指定された配列の添字にある技のIDと送信されたIDが一致する場合に，技のデータを配列から削除し，一覧画面に戻る．
+該当する技が存在しない場合は404，技のIDが一致しない場合は409を返す．
 
 URLに含まれるnumberは配列の添字を表し，技のIDとは異なる．
 
@@ -209,8 +221,7 @@ URLに含まれるnumberは配列の添字を表し，技のIDとは異なる．
 | 登録処理 | POST | /teams | チームを追加して一覧に戻る |
 | チーム編集 | GET | /teams/edit/:number | チームの情報を編集する |
 | 更新処理 | POST | /teams/update/:number | 情報を更新して一覧に戻る |
-| 削除処理 | GET | /teams/delete/:number | チームを削除して一覧に戻る |
-
+| 削除処理 | POST | /teams/delete/:number | チームを削除して一覧に戻る |
 ### ページ遷移図
 
 ```mermaid
@@ -222,7 +233,7 @@ stateDiagram-v2
     登録処理 : POST /teams
     編集画面 : GET /teams/edit/:number
     更新処理 : POST /teams/update/:number
-    削除処理 : GET /teams/delete/:number
+    削除処理 : POST /teams/delete/:number
 
     一覧表示 --> 詳細表示 : チーム名をクリック
     一覧表示 --> 新規登録 : 新規登録
@@ -231,7 +242,9 @@ stateDiagram-v2
     詳細表示 --> 編集画面 : 編集
     編集画面 --> 更新処理 : 更新
     更新処理 --> 一覧表示 : リダイレクト
-    詳細表示 --> 削除処理 : 削除
+    詳細表示 --> 削除確認 : 削除ボタン
+    削除確認 --> 詳細表示 : キャンセル
+    削除確認 --> 削除処理 : OK
     削除処理 --> 一覧表示 : リダイレクト
 ```
 
@@ -274,8 +287,12 @@ stateDiagram-v2
 
 入力された情報でチームのデータを更新し，一覧画面に戻る．
 
-### GET /teams/delete/:number
+### POST /teams/delete/:number
 
-指定したチームのデータを配列から削除し，一覧画面に戻る．
+詳細画面で削除ボタンを押すと，削除確認ダイアログを表示する．
+キャンセルを選択した場合は削除を行わず，詳細画面にとどまる．
+OKを選択した場合は，チームIDをPOSTで送信する．
+指定された配列の添字にあるチームのIDと送信されたIDが一致する場合に，チームのデータを配列から削除し，一覧画面に戻る．
+該当するチームが存在しない場合は404，チームIDが一致しない場合は409を返す．
 
 URLに含まれるnumberは配列の添字を表し，チームIDとは異なる．
