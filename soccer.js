@@ -52,4 +52,36 @@ app.get("/players/:number", (req, res) => {
 app.get("/players", (req, res) => {
     res.render("players", { data: players });
 });
+
+// 選手情報の編集画面
+app.get("/players/edit/:number", (req, res) => {
+    const number = Number(req.params.number);
+
+    if (!players[number]) {
+        return res.status(404).send("選手が見つかりません");
+    }
+
+    res.render("players_edit", {
+        data: players[number],
+        number: number
+    });
+});
+
+// 選手情報の更新処理
+app.post("/players/update/:number", (req, res) => {
+    const number = Number(req.params.number);
+    const player = players[number];
+
+    if (!player) {
+        return res.status(404).send("選手が見つかりません");
+    }
+
+    player.name = req.body.name;
+    player.shirt_number = Number(req.body.shirt_number);
+    player.position = req.body.position;
+    player.nationality = req.body.nationality;
+
+    res.redirect("/players");
+});
+
 app.listen(8080);

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>選手情報編集</title>
+</head>
+<body>
+    <h1>選手情報の編集</h1>
+
+    <form action="/players/update/<%= number %>" method="post">
+        <p>
+            選手名：
+            <input type="text" name="name" value="<%= data.name %>" required>
+        </p>
+
+        <p>
+            背番号：
+            <input type="number" name="shirt_number" value="<%= data.shirt_number %>" min="1" required>
+        </p>
+
+        <p>
+            ポジション：
+            <input type="text" name="position" value="<%= data.position %>" required>
+        </p>
+
+        <p>
+            国籍：
+            <input type="text" name="nationality" value="<%= data.nationality %>" required>
+        </p>
+
+        <button type="submit">更新</button>
+    </form>
+
+    <p><a href="/players">一覧へ戻る</a></p>
+</body>
+</html>
