@@ -16,5 +16,11 @@
 
     <p><a href="/players">一覧へ戻る</a></p>
     <p><a href="/players/edit/<%= number %>">選手情報を編集</a></p>
+    <form action="/players/delete/<%= number %>" method="post"
+
+onsubmit="return confirm('この選手を削除しますか？')">
+    <input type="hidden" name="id" value="<%= data.id %>">
+    <button type="submit">選手を削除</button>
+</form>
 </body>
 </html>

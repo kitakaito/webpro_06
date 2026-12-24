@@ -84,4 +84,20 @@ app.post("/players/update/:number", (req, res) => {
     res.redirect("/players");
 });
 
+// 選手の削除処理
+app.post("/players/delete/:number", (req, res) => {
+    const number = Number(req.params.number);
+    const player = players[number];
+
+    if (!player) {
+        return res.status(404).send("選手が見つかりません");
+    }
+
+    if (!req.body || player.id !== Number(req.body.id)) {
+        return res.status(409).send("一覧に戻って選手を選び直してください");
+    }
+
+    players.splice(number, 1);
+    res.redirect("/players");
+});
 app.listen(8080);
