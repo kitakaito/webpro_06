@@ -17,6 +17,27 @@ let players = [
         nationality: "イングランド"
     }
 ];
+// 次に登録する選手のID
+let nextPlayerId = Math.max(0, ...players.map(player => player.id)) + 1;
+
+// 選手の新規登録画面
+app.get("/players/create", (req, res) => {
+    res.render("players_create");
+});
+
+// 選手の新規登録処理
+app.post("/players", (req, res) => {
+    players.push({
+        id: nextPlayerId,
+        name: req.body.name,
+        shirt_number: Number(req.body.shirt_number),
+        position: req.body.position,
+        nationality: req.body.nationality
+    });
+
+    nextPlayerId++;
+    res.redirect("/players");
+});
 
 app.get("/players/:number", (req, res) => {
     const number = Number(req.params.number);
