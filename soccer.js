@@ -9,13 +9,17 @@ app.use(express.urlencoded({ extended: true }));
 
 // マンチェスター・ユナイテッドの選手データ
 let players = [
-    {
-        id: 1,
-        name: "テスト選手",
-        shirt_number: 10,
-        position: "MF",
-        nationality: "イングランド"
-    }
+    { id: 1, name: "センネ・ラメンス", shirt_number: 1, position: "GK", nationality: "ベルギー" },
+    { id: 2, name: "ディオゴ・ダロト", shirt_number: 2, position: "DF", nationality: "ポルトガル" },
+    { id: 3, name: "ヌセア・マズラウィ", shirt_number: 3, position: "DF", nationality: "モロッコ" },
+    { id: 4, name: "ハリー・マグワイア", shirt_number: 5, position: "DF", nationality: "イングランド" },
+    { id: 5, name: "ルーク・ショー", shirt_number: 23, position: "DF", nationality: "イングランド" },
+    { id: 6, name: "メイソン・マウント", shirt_number: 7, position: "MF", nationality: "イングランド" },
+    { id: 7, name: "ブルーノ・フェルナンデス", shirt_number: 8, position: "MF", nationality: "ポルトガル" },
+    { id: 8, name: "アンドレイ・サントス", shirt_number: 17, position: "MF", nationality: "ブラジル" },
+    { id: 9, name: "コビー・メイヌー", shirt_number: 37, position: "MF", nationality: "イングランド" },
+    { id: 10, name: "マーカス・ラッシュフォード", shirt_number: 9, position: "FW", nationality: "イングランド" },
+    { id: 11, name: "ブライアン・ムベウモ", shirt_number: 19, position: "FW", nationality: "カメルーン" }
 ];
 // 次に登録する選手のID
 let nextPlayerId = Math.max(0, ...players.map(player => player.id)) + 1;
