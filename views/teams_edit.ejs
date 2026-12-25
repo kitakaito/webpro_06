@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>チーム情報を編集</title>
+</head>
+<body>
+    <h1>チーム情報を編集</h1>
+    <p>チームID：<%= data.id %></p>
+    <% if (error) { %>
+        <p role="alert"><%= error %></p>
+    <% } %>
+    <form action="/teams/update/<%= number %>" method="post">
+        <input type="hidden" name="id" value="<%= data.id %>">
+        <%- include("teams_fields") %>
+        <button type="submit">更新</button>
+    </form>
+    <p><a href="/teams/<%= number %>">詳細へ戻る</a></p>
+</body>
+</html>

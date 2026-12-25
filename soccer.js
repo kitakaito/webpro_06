@@ -509,4 +509,47 @@ app.get("/teams/:number", (req, res) => {
     res.render("teams_detail", { data: team, number: Number(req.params.number) });
 });
 
+// チームの編集画面
+app.get("/teams/edit/:number", (req, res) => {
+    const team = getTeam(req.params.number);
+    if (!team) {
+        return res.status(404).send("チームが見つかりません");
+    }
+
+    res.render("teams_edit", {
+        data: team,
+        number: Number(req.params.number),
+        choices: teamOptions,
+        error: ""
+    });
+});
+
+// チームの更新処理
+app.post("/teams/update/:number", (req, res) => {
+    const team = getTeam(req.params.number);
+    if (!team) {
+        return res.status(404).send("チームが見つかりません");
+    }
+
+    // 編集中に配列の添字がずれた場合は，別のチームを更新しない
+    if (!req.body || req.body.id !== String(team.id)) {
+        return res.status(409).send("一覧に戻ってチームを選び直してください");
+    }
+
+    const data = readTeamForm(req.body);
+    const error = getTeamFormError(data);
+    if (error) {
+        return res.status(400).render("teams_edit", {
+            data: { id: team.id, ...data },
+            number: Number(req.params.number),
+            choices: teamOptions,
+            error: error
+        });
+    }
+
+    // readTeamFormで読み取った5項目だけを上書きし，チームIDは保持する
+    Object.assign(team, data);
+    res.redirect("/teams");
+});
+
 app.listen(8080);
