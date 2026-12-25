@@ -66,5 +66,5 @@
 - [x] 仕様書とプログラムの内容の確認
 - [x] 3つのシステムの最終動作確認
 - [x] GitHubへの登録
-- [ ] GitHub上での仕様書の表示確認
-- [ ] GitHubのURLをmanabaに提出
+- [x] GitHub上での仕様書の表示確認
+- [x] GitHubのURLをmanabaに提出
