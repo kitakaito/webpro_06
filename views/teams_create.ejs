@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>チームの新規登録</title>
+</head>
+<body>
+    <h1>チームの新規登録</h1>
+    <p>すべての項目を入力してください．チームIDは自動で割り当てられます．</p>
+    <% if (error) { %>
+        <p role="alert"><%= error %></p>
+    <% } %>
+    <form action="/teams" method="post">
+        <%- include("teams_fields") %>
+        <button type="submit">登録</button>
+    </form>
+    <p><a href="/teams">一覧へ戻る</a></p>
+</body>
+</html>

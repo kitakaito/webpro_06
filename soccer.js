@@ -433,9 +433,62 @@ const teams = [
     }
 ];
 
+// 配列の添字とは別に，登録に成功したときだけ次のIDに進める
+let nextTeamId = Math.max(0, ...teams.map(team => team.id)) + 1;
+
+// フォームに表示する選択肢を，サーバー側の入力チェックにも使う
+const teamOptions = {
+    types: ["高校", "ユース"],
+    prefectures: [
+        "北海道", "青森県", "岩手県", "宮城県", "秋田県", "山形県", "福島県",
+        "茨城県", "栃木県", "群馬県", "埼玉県", "千葉県", "東京都", "神奈川県",
+        "新潟県", "富山県", "石川県", "福井県", "山梨県", "長野県",
+        "岐阜県", "静岡県", "愛知県", "三重県", "滋賀県", "京都府", "大阪府",
+        "兵庫県", "奈良県", "和歌山県", "鳥取県", "島根県", "岡山県", "広島県", "山口県",
+        "徳島県", "香川県", "愛媛県", "高知県", "福岡県", "佐賀県", "長崎県",
+        "熊本県", "大分県", "宮崎県", "鹿児島県", "沖縄県"
+    ],
+    areas: teamAreas
+};
+
+function readTeamForm(body = {}) {
+    const data = {};
+    for (const key of ["name", "type", "prefecture", "area", "description"]) {
+        data[key] = typeof body[key] === "string" ? body[key].trim() : "";
+    }
+    return data;
+}
+
+function getTeamFormError(data) {
+    if (!data.name) return "チーム名を入力してください．";
+    if (!teamOptions.types.includes(data.type)) return "区分を選択してください．";
+    if (!teamOptions.prefectures.includes(data.prefecture)) return "都道府県を選択してください．";
+    if (!teamOptions.areas.includes(data.area)) return "所属地区を選択してください．";
+    if (!data.description) return "特徴・実績を入力してください．";
+    return "";
+}
+
 // チームの一覧表示
 app.get("/teams", (req, res) => {
     res.render("teams", { data: teams, areas: teamAreas });
+});
+
+// create が配列の添字として扱われないように，/teams/:number より先に定義する
+app.get("/teams/create", (req, res) => {
+    res.render("teams_create", { data: {}, choices: teamOptions, error: "" });
+});
+
+// チームの新規登録処理
+app.post("/teams", (req, res) => {
+    const data = readTeamForm(req.body);
+    const error = getTeamFormError(data);
+    if (error) {
+        return res.status(400).render("teams_create", { data, choices: teamOptions, error });
+    }
+
+    teams.push({ id: nextTeamId, ...data });
+    nextTeamId++;
+    res.redirect("/teams");
 });
 
 // URLのnumberはチームIDではなく，配列全体の添字

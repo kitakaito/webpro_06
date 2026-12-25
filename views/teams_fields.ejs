@@ -1,0 +1,35 @@
+        <p>
+            <label for="name">チーム名</label><br>
+            <input id="name" type="text" name="name" size="30" value="<%= data.name %>" required>
+        </p>
+        <p>
+            <label for="type">区分</label><br>
+            <select id="type" name="type" required>
+                <option value="">選択してください</option>
+                <% for (const type of choices.types) { %>
+                    <option value="<%= type %>" <%= data.type === type ? "selected" : "" %>><%= type %></option>
+                <% } %>
+            </select>
+        </p>
+        <p>
+            <label for="prefecture">都道府県</label><br>
+            <select id="prefecture" name="prefecture" required>
+                <option value="">選択してください</option>
+                <% for (const prefecture of choices.prefectures) { %>
+                    <option value="<%= prefecture %>" <%= data.prefecture === prefecture ? "selected" : "" %>><%= prefecture %></option>
+                <% } %>
+            </select>
+        </p>
+        <p>
+            <label for="area">所属地区</label><br>
+            <select id="area" name="area" required>
+                <option value="">選択してください</option>
+                <% for (const area of choices.areas) { %>
+                    <option value="<%= area %>" <%= data.area === area ? "selected" : "" %>><%= area %></option>
+                <% } %>
+            </select>
+        </p>
+        <p>
+            <label for="description">特徴・実績</label><br>
+            <textarea id="description" name="description" rows="4" cols="35" required><%= data.description %></textarea>
+        </p>
