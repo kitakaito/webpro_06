@@ -2,10 +2,14 @@
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>技の情報を編集</title>
+    <link rel="stylesheet" href="/public/soccer.css">
 </head>
-<body>
+<body class="editor">
+    <p class="category">サッカー</p>
     <h1>技の情報を編集</h1>
+    <p>技のID：<%= data.id %></p>
     <% if (error) { %>
         <p role="alert"><%= error %></p>
     <% } %>

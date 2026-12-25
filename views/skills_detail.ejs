@@ -2,23 +2,28 @@
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><%= data.name %> | 技詳細</title>
+    <link rel="stylesheet" href="/public/soccer.css">
 </head>
-<body>
+<body class="detail">
+    <p class="category">ドリブル技術詳細</p>
     <h1><%= data.name %></h1>
-    <table border="1">
+    <table>
         <tr><th scope="row">技のID</th><td><%= data.id %></td></tr>
         <tr><th scope="row">難易度</th><td><%= data.difficulty %></td></tr>
         <tr><th scope="row">技のやり方</th><td><%= data.description %></td></tr>
         <tr><th scope="row">使用する場面</th><td><%= data.situation %></td></tr>
     </table>
-    <p><a href="/skills">一覧へ戻る</a></p>
-    <p><a href="/skills/edit/<%= number %>">技の情報を編集</a></p>
-    <form action="/skills/delete/<%= number %>" method="post"
-          data-name="<%= data.name %>"
-          onsubmit="return confirm('「' + this.dataset.name + '」を削除しますか？')">
-        <input type="hidden" name="id" value="<%= data.id %>">
-        <button type="submit">技を削除</button>
-    </form>
+    <div class="actions">
+        <a href="/skills">一覧へ戻る</a>
+        <a href="/skills/edit/<%= number %>">技の情報を編集</a>
+        <form action="/skills/delete/<%= number %>" method="post"
+              data-name="<%= data.name %>"
+              onsubmit="return confirm('「' + this.dataset.name + '」を削除しますか？')">
+            <input type="hidden" name="id" value="<%= data.id %>">
+            <button type="submit">技を削除</button>
+        </form>
+    </div>
 </body>
 </html>

@@ -2,10 +2,14 @@
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>技の新規登録</title>
+    <link rel="stylesheet" href="/public/soccer.css">
 </head>
-<body>
+<body class="editor">
+    <p class="category">サッカー</p>
     <h1>技の新規登録</h1>
+    <p>すべての項目を入力してください．技のIDは自動で割り当てられます．</p>
     <% if (error) { %>
         <p role="alert"><%= error %></p>
     <% } %>

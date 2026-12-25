@@ -4,23 +4,27 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><%= data.name %> | チーム詳細</title>
+    <link rel="stylesheet" href="/public/soccer.css">
 </head>
-<body>
+<body class="detail">
+    <p class="category">チーム詳細</p>
     <h1><%= data.name %></h1>
-    <table border="1">
+    <table>
         <tr><th scope="row">チームID</th><td><%= data.id %></td></tr>
         <tr><th scope="row">区分</th><td><%= data.type %></td></tr>
         <tr><th scope="row">都道府県</th><td><%= data.prefecture %></td></tr>
         <tr><th scope="row">所属地区</th><td><%= data.area %></td></tr>
         <tr><th scope="row">特徴・実績</th><td><%= data.description %></td></tr>
     </table>
-    <p><a href="/teams">一覧へ戻る</a></p>
-    <p><a href="/teams/edit/<%= number %>">チーム情報を編集</a></p>
-    <form action="/teams/delete/<%= number %>" method="post"
-          data-name="<%= data.name %>"
-          onsubmit="return confirm('「' + this.dataset.name + '」を削除しますか？')">
-        <input type="hidden" name="id" value="<%= data.id %>">
-        <button type="submit">チームを削除</button>
-    </form>
+    <div class="actions">
+        <a href="/teams">一覧へ戻る</a>
+        <a href="/teams/edit/<%= number %>">チーム情報を編集</a>
+        <form action="/teams/delete/<%= number %>" method="post"
+              data-name="<%= data.name %>"
+              onsubmit="return confirm('「' + this.dataset.name + '」を削除しますか？')">
+            <input type="hidden" name="id" value="<%= data.id %>">
+            <button type="submit">チームを削除</button>
+        </form>
+    </div>
 </body>
 </html>
