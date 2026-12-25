@@ -524,6 +524,22 @@ app.get("/teams/edit/:number", (req, res) => {
     });
 });
 
+// チームの削除処理
+app.post("/teams/delete/:number", (req, res) => {
+    const team = getTeam(req.params.number);
+    if (!team) {
+        return res.status(404).send("チームが見つかりません");
+    }
+
+    // 詳細画面を開いた後に配列の添字がずれても，別のチームを削除しない
+    if (!req.body || req.body.id !== String(team.id)) {
+        return res.status(409).send("一覧に戻ってチームを選び直してください");
+    }
+
+    teams.splice(Number(req.params.number), 1);
+    res.redirect("/teams");
+});
+
 // チームの更新処理
 app.post("/teams/update/:number", (req, res) => {
     const team = getTeam(req.params.number);

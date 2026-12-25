@@ -16,5 +16,11 @@
     </table>
     <p><a href="/teams">一覧へ戻る</a></p>
     <p><a href="/teams/edit/<%= number %>">チーム情報を編集</a></p>
+    <form action="/teams/delete/<%= number %>" method="post"
+          data-name="<%= data.name %>"
+          onsubmit="return confirm('「' + this.dataset.name + '」を削除しますか？')">
+        <input type="hidden" name="id" value="<%= data.id %>">
+        <button type="submit">チームを削除</button>
+    </form>
 </body>
 </html>
