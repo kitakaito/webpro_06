@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>サッカードリブル技術一覧</title>
+</head>
+<body>
+    <h1>サッカードリブル技術一覧</h1>
+    <ul>
+        <% for (let i = 0; i < data.length; i++) { %>
+            <li><a href="/skills/<%= i %>"><%= data[i].name %></a>（<%= data[i].difficulty %>）</li>
+        <% } %>
+    </ul>
+</body>
+</html>

@@ -104,4 +104,101 @@ app.post("/players/delete/:number", (req, res) => {
     players.splice(number, 1);
     res.redirect("/players");
 });
+
+// サッカーのドリブル技術（初級・中級・上級を各5種類）
+let skills = [
+    {
+        id: 1, name: "ボディフェイント", difficulty: "初級",
+        description: "右肩を下げて右に踏み込み，相手が動いたら左足の外側で左へ持ち出す．",
+        situation: "サイドで相手と向かい合い，縦にも中央にも進めるとき．"
+    },
+    {
+        id: 2, name: "シザース", difficulty: "初級",
+        description: "右足でボールの前を内側から外側へまたぎ，左足の外側で左斜め前へ運ぶ．",
+        situation: "正面の相手を片側に誘って，反対側を抜きたいとき．"
+    },
+    {
+        id: 3, name: "キックフェイント", difficulty: "初級",
+        description: "ボールの横に軸足を踏み込み，蹴る直前に足の振りを止めて横へずらす．",
+        situation: "クロスやシュートを防ごうと相手が足を伸ばしてくるとき．"
+    },
+    {
+        id: 4, name: "切り返し", difficulty: "初級",
+        description: "前へ運んでいたボールを足の内側で引き戻し，体の向きを変えて逆方向へ進む．",
+        situation: "タッチライン際で縦への進路をふさがれたとき．"
+    },
+    {
+        id: 5, name: "緩急", difficulty: "初級",
+        description: "歩幅を小さくして一度減速し，相手が速度を落とした瞬間に前へ大きく蹴り出して加速する．",
+        situation: "サイドで相手と並走し，前方に走り込めるスペースがあるとき．"
+    },
+    {
+        id: 6, name: "ダブルタッチ", difficulty: "中級",
+        description: "右足の内側で左へずらし，すぐに左足の内側で前へ押し出す．",
+        situation: "相手が出してきた足を横にかわして前進したいとき．"
+    },
+    {
+        id: 7, name: "クライフターン", difficulty: "中級",
+        description: "右足で蹴るふりをして，足の内側でボールを左の軸足の後ろへ通し，体を反転させる．",
+        situation: "ゴールライン際でクロスのコースを切られ，後ろへ向き直りたいとき．"
+    },
+    {
+        id: 8, name: "ダブルシザース", difficulty: "中級",
+        description: "右足，左足の順にボールの前を内側から外側へまたぎ，右足の外側で持ち出す．",
+        situation: "一度のまたぎでは相手が動かず，もう一度左右に揺さぶりたいとき．"
+    },
+    {
+        id: 9, name: "ステップオーバー", difficulty: "中級",
+        description: "右足でボールを外側から内側へまたぎ，左へ進むふりをして右足の外側で右へ運ぶ．",
+        situation: "中央へ切り込む動きを見せて，相手の外側を突破したいとき．"
+    },
+    {
+        id: 10, name: "軸足当て", difficulty: "中級",
+        description: "右足の内側で左の軸足にボールを当て，軸足の角度を調整して跳ね返ったボールを前へ運ぶ．",
+        situation: "相手との距離が近く，大きくボールを動かす余裕がないとき．"
+    },
+    {
+        id: 11, name: "エラシコ", difficulty: "上級",
+        description: "右足の外側で右へ押し出したボールを，同じ足の内側ですぐに左へ切り返す．",
+        situation: "右へ抜ける動きに合わせて相手が重心を移したとき．"
+    },
+    {
+        id: 12, name: "逆エラシコ", difficulty: "上級",
+        description: "右足の内側で左へ動かしたボールを，同じ足の外側で素早く右へ押し出す．",
+        situation: "相手が内側への切り込みを警戒していて，外側にスペースがあるとき．"
+    },
+    {
+        id: 13, name: "マルセイユルーレット", difficulty: "上級",
+        description: "片足の裏でボールを引き，相手に背を向けながら反対の足裏に持ち替え，回転して抜け出す．",
+        situation: "正面から寄せられ，体を相手とボールの間に入れて守りたいとき．"
+    },
+    {
+        id: 14, name: "ドラゴンステップオーバー", difficulty: "上級",
+        description: "左足の裏で右へ転がす動きに合わせて右足でボールをまたぎ，左足の外側で左へ持ち出す．",
+        situation: "サイドの1対1で，横へ移動するボールに反応した相手の逆を取りたいとき．"
+    },
+    {
+        id: 15, name: "波田野フェイント", difficulty: "上級",
+        description: "細かいタッチでボールを足元に置き，体を横に振って相手を誘い，相手が踏み込んだ瞬間に逆へ運ぶ．",
+        situation: "タッチライン際などの狭い場所で，相手との間に一歩分のスペースを作りたいとき．"
+    }
+];
+
+// 技の一覧表示
+app.get("/skills", (req, res) => {
+    res.render("skills", { data: skills });
+});
+
+// 技の詳細表示（numberは0から始まる配列の添字）
+app.get("/skills/:number", (req, res) => {
+    const number = Number(req.params.number);
+    const skill = skills[number];
+
+    if (!/^\d+$/.test(req.params.number) || !skill) {
+        return res.status(404).send("技が見つかりません");
+    }
+
+    res.render("skills_detail", { data: skill, number: number });
+});
+
 app.listen(8080);
