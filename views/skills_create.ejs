@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>技の新規登録</title>
+</head>
+<body>
+    <h1>技の新規登録</h1>
+    <% if (error) { %>
+        <p role="alert"><%= error %></p>
+    <% } %>
+    <form action="/skills" method="post">
+        <p>
+            <label for="name">技の名称</label><br>
+            <input id="name" type="text" name="name" value="<%= data.name %>" required>
+        </p>
+        <p>
+            <label for="difficulty">難易度</label><br>
+            <select id="difficulty" name="difficulty" required>
+                <option value="">選択してください</option>
+                <% for (const level of levels) { %>
+                    <option value="<%= level %>" <%= data.difficulty === level ? "selected" : "" %>><%= level %></option>
+                <% } %>
+            </select>
+        </p>
+        <p>
+            <label for="description">技のやり方</label><br>
+            <textarea id="description" name="description" rows="4" cols="35" required><%= data.description %></textarea>
+        </p>
+        <p>
+            <label for="situation">使用する場面</label><br>
+            <textarea id="situation" name="situation" rows="3" cols="35" required><%= data.situation %></textarea>
+        </p>
+        <button type="submit">登録</button>
+    </form>
+    <p><a href="/skills">一覧へ戻る</a></p>
+</body>
+</html>

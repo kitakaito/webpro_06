@@ -184,6 +184,45 @@ let skills = [
     }
 ];
 
+// 技のIDは配列の添字とは別に管理する
+let nextSkillId = Math.max(0, ...skills.map(skill => skill.id)) + 1;
+const skillLevels = ["初級", "中級", "上級"];
+
+// 技の新規登録画面（/skills/:number より先に定義する）
+app.get("/skills/create", (req, res) => {
+    res.render("skills_create", { data: {}, levels: skillLevels, error: "" });
+});
+
+// 入力された4項目を文字列として受け取り，前後の空白を除く
+function readSkillForm(body = {}) {
+    const data = {};
+    for (const key of ["name", "difficulty", "description", "situation"]) {
+        data[key] = typeof body[key] === "string" ? body[key].trim() : "";
+    }
+    return data;
+}
+
+function isValidSkill(data) {
+    return data.name !== "" && skillLevels.includes(data.difficulty)
+        && data.description !== "" && data.situation !== "";
+}
+
+// 技の新規登録処理
+app.post("/skills", (req, res) => {
+    const data = readSkillForm(req.body);
+    if (!isValidSkill(data)) {
+        return res.status(400).render("skills_create", {
+            data: data,
+            levels: skillLevels,
+            error: "技の名称，やり方，使用する場面を入力し，難易度を選んでください．"
+        });
+    }
+
+    skills.push({ id: nextSkillId, ...data });
+    nextSkillId++;
+    res.redirect("/skills");
+});
+
 // 技の一覧表示
 app.get("/skills", (req, res) => {
     res.render("skills", { data: skills });

@@ -6,6 +6,7 @@
 </head>
 <body>
     <h1>サッカードリブル技術一覧</h1>
+    <p><a href="/skills/create">技の新規登録</a></p>
     <ul>
         <% for (let i = 0; i < data.length; i++) { %>
             <li><a href="/skills/<%= i %>"><%= data[i].name %></a>（<%= data[i].difficulty %>）</li>
