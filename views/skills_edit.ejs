@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>技の情報を編集</title>
+</head>
+<body>
+    <h1>技の情報を編集</h1>
+    <% if (error) { %>
+        <p role="alert"><%= error %></p>
+    <% } %>
+    <form action="/skills/update/<%= number %>" method="post">
+        <input type="hidden" name="id" value="<%= data.id %>">
+        <%- include("skills_fields") %>
+        <button type="submit">更新</button>
+    </form>
+    <p><a href="/skills/<%= number %>">詳細へ戻る</a></p>
+</body>
+</html>

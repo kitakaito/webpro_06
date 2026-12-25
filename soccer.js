@@ -228,16 +228,66 @@ app.get("/skills", (req, res) => {
     res.render("skills", { data: skills });
 });
 
+// 詳細表示・編集・更新で，URLの添字から技を取得する
+function getSkill(number) {
+    if (!/^\d+$/.test(number)) {
+        return undefined;
+    }
+    return skills[Number(number)];
+}
+
 // 技の詳細表示（numberは0から始まる配列の添字）
 app.get("/skills/:number", (req, res) => {
-    const number = Number(req.params.number);
-    const skill = skills[number];
-
-    if (!/^\d+$/.test(req.params.number) || !skill) {
+    const skill = getSkill(req.params.number);
+    if (!skill) {
         return res.status(404).send("技が見つかりません");
     }
 
-    res.render("skills_detail", { data: skill, number: number });
+    res.render("skills_detail", { data: skill, number: Number(req.params.number) });
+});
+
+// 技の編集画面
+app.get("/skills/edit/:number", (req, res) => {
+    const skill = getSkill(req.params.number);
+    if (!skill) {
+        return res.status(404).send("技が見つかりません");
+    }
+
+    res.render("skills_edit", {
+        data: skill,
+        number: Number(req.params.number),
+        levels: skillLevels,
+        error: ""
+    });
+});
+
+// 技の更新処理
+app.post("/skills/update/:number", (req, res) => {
+    const skill = getSkill(req.params.number);
+    if (!skill) {
+        return res.status(404).send("技が見つかりません");
+    }
+
+    // 編集中に配列の順番が変わっても，別の技を更新しない
+    if (!req.body || req.body.id !== String(skill.id)) {
+        return res.status(409).send("一覧に戻って技を選び直してください");
+    }
+
+    const data = readSkillForm(req.body);
+    if (!isValidSkill(data)) {
+        return res.status(400).render("skills_edit", {
+            data: { id: skill.id, ...data },
+            number: Number(req.params.number),
+            levels: skillLevels,
+            error: "技の名称，やり方，使用する場面を入力し，難易度を選んでください．"
+        });
+    }
+
+    skill.name = data.name;
+    skill.difficulty = data.difficulty;
+    skill.description = data.description;
+    skill.situation = data.situation;
+    res.redirect("/skills");
 });
 
 app.listen(8080);
