@@ -14,5 +14,11 @@
     </table>
     <p><a href="/skills">一覧へ戻る</a></p>
     <p><a href="/skills/edit/<%= number %>">技の情報を編集</a></p>
+    <form action="/skills/delete/<%= number %>" method="post"
+          data-name="<%= data.name %>"
+          onsubmit="return confirm('「' + this.dataset.name + '」を削除しますか？')">
+        <input type="hidden" name="id" value="<%= data.id %>">
+        <button type="submit">技を削除</button>
+    </form>
 </body>
 </html>

@@ -228,7 +228,7 @@ app.get("/skills", (req, res) => {
     res.render("skills", { data: skills });
 });
 
-// 詳細表示・編集・更新で，URLの添字から技を取得する
+// 詳細表示・編集・更新・削除で，URLの添字から技を取得する
 function getSkill(number) {
     if (!/^\d+$/.test(number)) {
         return undefined;
@@ -259,6 +259,22 @@ app.get("/skills/edit/:number", (req, res) => {
         levels: skillLevels,
         error: ""
     });
+});
+
+// 技の削除処理
+app.post("/skills/delete/:number", (req, res) => {
+    const skill = getSkill(req.params.number);
+    if (!skill) {
+        return res.status(404).send("技が見つかりません");
+    }
+
+    // 詳細画面を開いた後に添字がずれていたら，別の技を削除せずに止める
+    if (!req.body || req.body.id !== String(skill.id)) {
+        return res.status(409).send("一覧に戻って技を選び直してください");
+    }
+
+    skills.splice(Number(req.params.number), 1);
+    res.redirect("/skills");
 });
 
 // 技の更新処理
