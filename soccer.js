@@ -306,4 +306,154 @@ app.post("/skills/update/:number", (req, res) => {
     res.redirect("/skills");
 });
 
+// 高円宮杯 JFA U-18サッカープレミアリーグ（2026年度の地区別最終順位順）
+const teamAreas = ["EAST", "WEST"];
+const teams = [
+    // EAST
+    {
+        id: 1, name: "流通経済大学付属柏高校", type: "高校",
+        prefecture: "千葉県", area: "EAST",
+        description: "2026年度EAST第1位（16勝2分4敗，勝点50）．13年ぶりにEASTを制し，ファイナルでは神戸に0-1で敗れた．"
+    },
+    {
+        id: 2, name: "鹿島アントラーズユース", type: "ユース",
+        prefecture: "茨城県", area: "EAST",
+        description: "2026年度EAST第2位（16勝1分5敗，勝点49）．地区最多の64得点を挙げ，首位まで勝点1差だった．"
+    },
+    {
+        id: 3, name: "柏レイソルU-18", type: "ユース",
+        prefecture: "千葉県", area: "EAST",
+        description: "2026年度EAST第3位（14勝4分4敗，勝点46）．22試合で失点は地区最少の13．"
+    },
+    {
+        id: 4, name: "FC東京U-18", type: "ユース",
+        prefecture: "東京都", area: "EAST",
+        description: "2026年度EAST第4位（12勝3分7敗，勝点39）．最終節は優勝した流経大柏と1-1で引き分けた．"
+    },
+    {
+        id: 5, name: "前橋育英高校", type: "高校",
+        prefecture: "群馬県", area: "EAST",
+        description: "2026年度EAST第5位（10勝4分8敗，勝点34）．流経大柏との対戦成績は2-1，0-2の1勝1敗だった．"
+    },
+    {
+        id: 6, name: "青森山田高校", type: "高校",
+        prefecture: "青森県", area: "EAST",
+        description: "2026年度EAST第6位（10勝2分10敗，勝点32）．流経大柏との対戦では，3-1と3-0で2勝を挙げた．"
+    },
+    {
+        id: 7, name: "帝京長岡高校", type: "高校",
+        prefecture: "新潟県", area: "EAST",
+        description: "2026年度EAST第7位（8勝3分11敗，勝点27）．FC東京と並び，地区で3番目に多い45得点を挙げた．"
+    },
+    {
+        id: 8, name: "東京ヴェルディユース", type: "ユース",
+        prefecture: "東京都", area: "EAST",
+        description: "2026年度EAST第8位（7勝4分11敗，勝点25）．昌平と勝点で並び，得失点差で2点上回った．"
+    },
+    {
+        id: 9, name: "昌平高校", type: "高校",
+        prefecture: "埼玉県", area: "EAST",
+        description: "2026年度EAST第9位（7勝4分11敗，勝点25）．37得点を挙げ，10位の川崎とは勝点7差だった．"
+    },
+    {
+        id: 10, name: "川崎フロンターレU-18", type: "ユース",
+        prefecture: "神奈川県", area: "EAST",
+        description: "2026年度EAST第10位（5勝3分14敗，勝点18）．横浜FCに勝点2差をつけ，プレミアリーグに残留した．"
+    },
+    {
+        id: 11, name: "横浜FCユース", type: "ユース",
+        prefecture: "神奈川県", area: "EAST",
+        description: "2026年度EAST第11位（4勝4分14敗，勝点16）．流経大柏との対戦では，3-3の引き分けで勝点1を獲得した．"
+    },
+    {
+        id: 12, name: "ベガルタ仙台ユース", type: "ユース",
+        prefecture: "宮城県", area: "EAST",
+        description: "2026年度EAST第12位（3勝6分13敗，勝点15）．引き分けは地区最多の6試合だった．"
+    },
+    // WEST
+    {
+        id: 13, name: "ヴィッセル神戸U-18", type: "ユース",
+        prefecture: "兵庫県", area: "WEST",
+        description: "2026年度WEST第1位（14勝4分4敗，勝点46）．WESTを連覇し，ファイナルで流経大柏に1-0で勝利して初の日本一に輝いた．"
+    },
+    {
+        id: 14, name: "サガン鳥栖U-18", type: "ユース",
+        prefecture: "佐賀県", area: "WEST",
+        description: "2026年度WEST第2位（14勝3分5敗，勝点45）．失点は地区最少の24．首位の神戸と同じ14勝を挙げた．"
+    },
+    {
+        id: 15, name: "アビスパ福岡U-18", type: "ユース",
+        prefecture: "福岡県", area: "WEST",
+        description: "2026年度WEST第3位（12勝3分7敗，勝点39）．25失点は鳥栖に次ぐ地区2位の少なさだった．"
+    },
+    {
+        id: 16, name: "サンフレッチェ広島F.Cユース", type: "ユース",
+        prefecture: "広島県", area: "WEST",
+        description: "2026年度WEST第4位（11勝5分6敗，勝点38）．名古屋と勝点で並び，得失点差で4点上回った．"
+    },
+    {
+        id: 17, name: "名古屋グランパスU-18", type: "ユース",
+        prefecture: "愛知県", area: "WEST",
+        description: "2026年度WEST第5位（11勝5分6敗，勝点38）．磐田と並ぶ49得点を挙げ，神戸からも3-1で勝利を収めた．"
+    },
+    {
+        id: 18, name: "大津高校", type: "高校",
+        prefecture: "熊本県", area: "WEST",
+        description: "2026年度WEST第6位（10勝2分10敗，勝点32）．高校の中ではWEST最上位で，32得点，31失点を記録した．"
+    },
+    {
+        id: 19, name: "米子北高校", type: "高校",
+        prefecture: "鳥取県", area: "WEST",
+        description: "2026年度WEST第7位（9勝4分9敗，勝点31）．得失点差はプラス12．優勝した神戸に4-0で勝利した試合もあった．"
+    },
+    {
+        id: 20, name: "ガンバ大阪ユース", type: "ユース",
+        prefecture: "大阪府", area: "WEST",
+        description: "2026年度WEST第8位（8勝6分8敗，勝点30）．神戸との2試合は，1-4の敗戦と3-0の勝利で1勝1敗だった．"
+    },
+    {
+        id: 21, name: "神村学園高等部", type: "高校",
+        prefecture: "鹿児島県", area: "WEST",
+        description: "2026年度WEST第9位（7勝6分9敗，勝点27）．神戸と対戦した2試合では，3-3の引き分けと3-5の敗戦で計6得点を挙げた．"
+    },
+    {
+        id: 22, name: "東山高校", type: "高校",
+        prefecture: "京都府", area: "WEST",
+        description: "2026年度WEST第10位（6勝4分12敗，勝点22）．11位の磐田に勝点3差をつけ，プレミアリーグに残留した．"
+    },
+    {
+        id: 23, name: "ジュビロ磐田U-18", type: "ユース",
+        prefecture: "静岡県", area: "WEST",
+        description: "2026年度WEST第11位（5勝4分13敗，勝点19）．名古屋と並ぶ地区2位タイの49得点を挙げた．"
+    },
+    {
+        id: 24, name: "ファジアーノ岡山U-18", type: "ユース",
+        prefecture: "岡山県", area: "WEST",
+        description: "2026年度WEST第12位（1勝2分19敗，勝点5）．WESTに参加した岡山県唯一のチームで，年間18得点を挙げた．"
+    }
+];
+
+// チームの一覧表示
+app.get("/teams", (req, res) => {
+    res.render("teams", { data: teams, areas: teamAreas });
+});
+
+// URLのnumberはチームIDではなく，配列全体の添字
+function getTeam(number) {
+    if (!/^\d+$/.test(number)) {
+        return undefined;
+    }
+    return teams[Number(number)];
+}
+
+// チームの詳細表示
+app.get("/teams/:number", (req, res) => {
+    const team = getTeam(req.params.number);
+    if (!team) {
+        return res.status(404).send("チームが見つかりません");
+    }
+
+    res.render("teams_detail", { data: team, number: Number(req.params.number) });
+});
+
 app.listen(8080);

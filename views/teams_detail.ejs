@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= data.name %> | チーム詳細</title>
+</head>
+<body>
+    <h1><%= data.name %></h1>
+    <table border="1">
+        <tr><th scope="row">チームID</th><td><%= data.id %></td></tr>
+        <tr><th scope="row">区分</th><td><%= data.type %></td></tr>
+        <tr><th scope="row">都道府県</th><td><%= data.prefecture %></td></tr>
+        <tr><th scope="row">所属地区</th><td><%= data.area %></td></tr>
+        <tr><th scope="row">特徴・実績</th><td><%= data.description %></td></tr>
+    </table>
+    <p><a href="/teams">一覧へ戻る</a></p>
+</body>
+</html>

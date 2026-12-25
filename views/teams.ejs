@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>高円宮杯 JFA U-18サッカープレミアリーグ | チーム一覧</title>
+</head>
+<body>
+    <h1>高円宮杯 JFA U-18サッカープレミアリーグ チーム一覧</h1>
+    <% for (const area of areas) { %>
+        <section>
+            <h2><%= area %></h2>
+            <ul>
+                <% for (let i = 0; i < data.length; i++) { %>
+                    <% if (data[i].area === area) { %>
+                        <li><a href="/teams/<%= i %>"><%= data[i].name %></a>（<%= data[i].type %>・<%= data[i].prefecture %>）</li>
+                    <% } %>
+                <% } %>
+            </ul>
+        </section>
+    <% } %>
+</body>
+</html>
