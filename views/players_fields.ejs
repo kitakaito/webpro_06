@@ -1,0 +1,22 @@
+        <p>
+            <label for="name">選手名</label><br>
+            <input id="name" type="text" name="name" value="<%= data.name %>" required>
+        </p>
+        <p>
+            <label for="shirt_number">背番号（1以上の整数）</label><br>
+            <input id="shirt_number" type="number" name="shirt_number" min="1" step="1" value="<%= data.shirt_number %>" required>
+        </p>
+        <p>
+            <label for="position">ポジション</label><br>
+            <input id="position" type="text" name="position" list="positions" value="<%= data.position %>" required>
+            <datalist id="positions">
+                <option value="GK"></option>
+                <option value="DF"></option>
+                <option value="MF"></option>
+                <option value="FW"></option>
+            </datalist>
+        </p>
+        <p>
+            <label for="nationality">国籍</label><br>
+            <input id="nationality" type="text" name="nationality" value="<%= data.nationality %>" required>
+        </p>

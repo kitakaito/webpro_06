@@ -2,12 +2,22 @@
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>マンチェスター・ユナイテッド選手一覧</title>
+    <link rel="stylesheet" href="/public/soccer.css">
 </head>
-<body>
-    <h1>マンチェスター・ユナイテッド選手一覧</h1>
-    <p><a href="/players/create">選手の新規登録</a></p>
+<body class="index">
+    <header>
+        <div>
+            <p class="category">マンチェスター・ユナイテッド</p>
+            <h1>選手一覧</h1>
+        </div>
+        <a href="/players/create">選手の新規登録</a>
+    </header>
 
+    <% if (data.length === 0) { %>
+        <p>登録された選手はありません．</p>
+    <% } %>
     <ul>
         <% for (let i = 0; i < data.length; i++) { %>
             <li>

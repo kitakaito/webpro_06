@@ -2,35 +2,21 @@
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
-    <title>選手登録</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>選手の新規登録</title>
+    <link rel="stylesheet" href="/public/soccer.css">
 </head>
-<body>
+<body class="editor">
+    <p class="category">マンチェスター・ユナイテッド</p>
     <h1>選手の新規登録</h1>
-
+    <p>すべての項目を入力してください．選手IDは自動で割り当てられます．</p>
+    <% if (error) { %>
+        <p role="alert"><%= error %></p>
+    <% } %>
     <form action="/players" method="post">
-        <p>
-            選手名：
-            <input type="text" name="name" required>
-        </p>
-
-        <p>
-            背番号：
-            <input type="number" name="shirt_number" min="1" required>
-        </p>
-
-        <p>
-            ポジション：
-            <input type="text" name="position" required>
-        </p>
-
-        <p>
-            国籍：
-            <input type="text" name="nationality" required>
-        </p>
-
+        <%- include("players_fields") %>
         <button type="submit">登録</button>
     </form>
-
     <p><a href="/players">一覧へ戻る</a></p>
 </body>
 </html>

@@ -24,84 +24,119 @@ let players = [
 // 次に登録する選手のID
 let nextPlayerId = Math.max(0, ...players.map(player => player.id)) + 1;
 
-// 選手の新規登録画面
-app.get("/players/create", (req, res) => {
-    res.render("players_create");
-});
+// 登録・編集で入力できる4項目だけを取り出す
+function readPlayerForm(body = {}) {
+    const data = {};
+    for (const key of ["name", "shirt_number", "position", "nationality"]) {
+        data[key] = typeof body[key] === "string" ? body[key].trim() : "";
+    }
 
-// 選手の新規登録処理
-app.post("/players", (req, res) => {
-    players.push({
-        id: nextPlayerId,
-        name: req.body.name,
-        shirt_number: Number(req.body.shirt_number),
-        position: req.body.position,
-        nationality: req.body.nationality
-    });
+    // 数字だけで入力された背番号を数値に変換する
+    if (/^\d+$/.test(data.shirt_number)) {
+        data.shirt_number = Number(data.shirt_number);
+    }
+    return data;
+}
 
-    nextPlayerId++;
-    res.redirect("/players");
-});
-
-app.get("/players/:number", (req, res) => {
-    const number = Number(req.params.number);
-    res.render("players_detail", {
-        data: players[number],
-        number: number
-    });
-});
-
+function getPlayerFormError(data) {
+    if (!data.name) return "選手名を入力してください．";
+    if (!Number.isSafeInteger(data.shirt_number) || data.shirt_number < 1) {
+        return "背番号は1以上の整数を半角数字で入力してください．";
+    }
+    if (!data.position) return "ポジションを入力してください．";
+    if (!data.nationality) return "国籍を入力してください．";
+    return "";
+}
 
 // 選手の一覧表示
 app.get("/players", (req, res) => {
     res.render("players", { data: players });
 });
 
-// 選手情報の編集画面
-app.get("/players/edit/:number", (req, res) => {
-    const number = Number(req.params.number);
-
-    if (!players[number]) {
-        return res.status(404).send("選手が見つかりません");
-    }
-
-    res.render("players_edit", {
-        data: players[number],
-        number: number
-    });
+// 選手の新規登録画面（/players/:number より先に定義する）
+app.get("/players/create", (req, res) => {
+    res.render("players_create", { data: {}, error: "" });
 });
 
-// 選手情報の更新処理
-app.post("/players/update/:number", (req, res) => {
-    const number = Number(req.params.number);
-    const player = players[number];
+// 選手の新規登録処理
+app.post("/players", (req, res) => {
+    const data = readPlayerForm(req.body);
+    const error = getPlayerFormError(data);
+    if (error) {
+        return res.status(400).render("players_create", { data, error });
+    }
 
+    players.push({ id: nextPlayerId, ...data });
+    nextPlayerId++;
+    res.redirect("/players");
+});
+
+// URLのnumberは0から始まる配列の添字
+function getPlayer(number) {
+    if (!/^\d+$/.test(number)) {
+        return undefined;
+    }
+    return players[Number(number)];
+}
+
+// 選手の詳細表示
+app.get("/players/:number", (req, res) => {
+    const player = getPlayer(req.params.number);
     if (!player) {
         return res.status(404).send("選手が見つかりません");
     }
 
-    player.name = req.body.name;
-    player.shirt_number = Number(req.body.shirt_number);
-    player.position = req.body.position;
-    player.nationality = req.body.nationality;
+    res.render("players_detail", { data: player, number: Number(req.params.number) });
+});
 
+// 選手情報の編集画面
+app.get("/players/edit/:number", (req, res) => {
+    const player = getPlayer(req.params.number);
+    if (!player) {
+        return res.status(404).send("選手が見つかりません");
+    }
+
+    res.render("players_edit", { data: player, number: Number(req.params.number), error: "" });
+});
+
+// 選手情報の更新処理
+app.post("/players/update/:number", (req, res) => {
+    const player = getPlayer(req.params.number);
+    if (!player) {
+        return res.status(404).send("選手が見つかりません");
+    }
+
+    // 編集中に配列の添字がずれても，別の選手を更新しない
+    if (!req.body || req.body.id !== String(player.id)) {
+        return res.status(409).send("一覧に戻って選手を選び直してください");
+    }
+
+    const data = readPlayerForm(req.body);
+    const error = getPlayerFormError(data);
+    if (error) {
+        return res.status(400).render("players_edit", {
+            data: { id: player.id, ...data },
+            number: Number(req.params.number),
+            error
+        });
+    }
+
+    Object.assign(player, data);
     res.redirect("/players");
 });
 
 // 選手の削除処理
 app.post("/players/delete/:number", (req, res) => {
-    const number = Number(req.params.number);
-    const player = players[number];
-
+    const player = getPlayer(req.params.number);
     if (!player) {
         return res.status(404).send("選手が見つかりません");
     }
 
-    if (!req.body || player.id !== Number(req.body.id)) {
+    if (!req.body || req.body.id !== String(player.id)) {
         return res.status(409).send("一覧に戻って選手を選び直してください");
     }
 
-    players.splice(number, 1);
+    players.splice(Number(req.params.number), 1);
     res.redirect("/players");
 });
 

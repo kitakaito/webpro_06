@@ -2,25 +2,30 @@
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
-    <title>選手詳細</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= data.name %> | 選手詳細</title>
+    <link rel="stylesheet" href="/public/soccer.css">
 </head>
-<body>
+<body class="detail">
+    <p class="category">選手詳細</p>
     <h1><%= data.name %></h1>
 
-    <table border="1">
-        <tr><th>選手ID</th><td><%= data.id %></td></tr>
-        <tr><th>背番号</th><td><%= data.shirt_number %></td></tr>
-        <tr><th>ポジション</th><td><%= data.position %></td></tr>
-        <tr><th>国籍</th><td><%= data.nationality %></td></tr>
+    <table>
+        <tr><th scope="row">選手ID</th><td><%= data.id %></td></tr>
+        <tr><th scope="row">背番号</th><td><%= data.shirt_number %></td></tr>
+        <tr><th scope="row">ポジション</th><td><%= data.position %></td></tr>
+        <tr><th scope="row">国籍</th><td><%= data.nationality %></td></tr>
     </table>
 
-    <p><a href="/players">一覧へ戻る</a></p>
-    <p><a href="/players/edit/<%= number %>">選手情報を編集</a></p>
-    <form action="/players/delete/<%= number %>" method="post"
-
-onsubmit="return confirm('この選手を削除しますか？')">
-    <input type="hidden" name="id" value="<%= data.id %>">
-    <button type="submit">選手を削除</button>
-</form>
+    <div class="actions">
+        <a href="/players">一覧へ戻る</a>
+        <a href="/players/edit/<%= number %>">選手情報を編集</a>
+        <form action="/players/delete/<%= number %>" method="post"
+              data-name="<%= data.name %>"
+              onsubmit="return confirm('「' + this.dataset.name + '」を削除しますか？')">
+            <input type="hidden" name="id" value="<%= data.id %>">
+            <button type="submit">選手を削除</button>
+        </form>
+    </div>
 </body>
 </html>
